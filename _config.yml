@@ -25,6 +25,25 @@ description: >- # this means to ignore newlines until "baseurl:"
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://ddev.games" # the base hostname & protocol for your site, e.g. http://example.com
 github_username: DeviantdVeloper
+author: d/Dev
+feed:
+  icon: /assets/img/favicon.ico
+  logo: /assets/img/hypnoexe.ico
+comments:
+  provider:  false # turn off Minimal Mistakes' default comment system
+  # your Mastodon host (the server where you have the Mastodon account):
+  host: mesmerized.online
+  # vanity domain (optional); host will be used if omitted:
+  # domain: mesmerized.online
+  # your Mastodon username:
+  username: dDev
+  # API token to fetch more than 60 replies to any given blog post (optional):
+  # token: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+  # verified users (optional):
+  #verified:
+  # - XY@XY.XY
+  # default id (serves as a fallback if no id is specified in front-matter): blank (0) to disable comments on that post
+  id: 0
 
 # Build settings
 theme: minima
