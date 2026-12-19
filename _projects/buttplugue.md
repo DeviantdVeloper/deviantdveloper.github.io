@@ -7,4 +7,4 @@ tags: buttplugue gamedev
 desc: "An Unreal Engine plugin for Buttplug.io interaction."
 ---
 
-Trololololo
+Blurb, links, and reasoning.

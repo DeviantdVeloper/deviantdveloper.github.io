@@ -1,8 +1,11 @@
 body {
-	font-family: sans-serif, serif, monospace;
+	font-family: monospace, serif;
 	font-size: 13px;
 	line-height: normal;
 	height: 100%;
+	margin: 0px;
+	padding: 0px;
+	font-weight: 1000;
 }
 
 html {
@@ -11,10 +14,12 @@ html {
 	background-position: center;
 	background-repeat: no-repeat;
 	background-size: fill;
+	margin: 0px;
+	padding: 0px;
 }
 
 .wrapper, .content {
-	width: 800px;
+	width: 900px;
 	margin: auto;
 	margin-top: 20px;
 	background: #3E0051;
@@ -201,7 +206,7 @@ ul.topbar {
 .post_content {
 	position: relative;
 	width: 98.5%;
-	min-height: 600px;
+	min-height: 400px;
 	max-height: 600px;
 	padding: 2px;
 	margin: 0 auto;
@@ -214,14 +219,14 @@ ul.topbar {
 	}
 
 	a {
-		color: #000000;
+		color: #c40099;
 		margin-bottom: 15px;
 	}
 
 	h1 {
 		font-size: 20px;
 		font-weight: 700;
-		margin: 50px 0 10px 0;
+		margin: 10px 0 10px 0;
 	}
 
 	h2 {
@@ -253,8 +258,17 @@ ul.topbar {
 		list-style: square;
 		margin: 0 0 15px 30px;
 
+
 		li {
 			padding: 5px;
+			height: 32px;
+			line-height: 32px;
+			vertical-align: middle;
+
+			img {
+				vertical-align: middle;
+				padding: 2px;
+			}
 
 			ul {
 				margin: 10px 0 0 15px;
@@ -278,6 +292,7 @@ ul.topbar {
 
 				li {
 					padding: 5px;
+					margin-left: 10px;
 				}
 			}
 		}
@@ -290,6 +305,14 @@ ul.topbar {
 
 	pre {
 		margin-bottom: 15px;
+	}
+
+	img.centered {	
+		display: block;
+		margin-left: auto;
+		margin-right: auto;
+		max-width: 500px;
+		max-height: 600px;
 	}
 }
 .hljs {
@@ -485,7 +508,7 @@ James Cassidy (https://github.com/cassidyjames/cassidyjames.github.io/blob/main/
       .avatar {
         height: 100%;
         width: 100%;
-        border-radius: 50%;
+        border-radius: 15%;
       }
   
       &.op::after {
@@ -685,3 +708,37 @@ James Cassidy (https://github.com/cassidyjames/cassidyjames.github.io/blob/main/
       }
     }
   }
+
+.comments_wrapper {
+	margin: 10px;
+}
+
+.comment_block {
+	width: 900px;
+	margin: auto;
+	margin-top: 0px;
+	background: #3E0051;
+	border: 2px solid;
+	border-color: #160b1a #0c080e #0c080e #160b1a;
+	padding: 0px 0;
+
+	em {
+		color: #ff8eec;
+		margin: 10px;
+	}
+
+	a {
+		color: #ff1eda;
+	}
+}
+
+  .post_comment {
+	background: #F5D6FF;
+	border-width: 4px;
+	border-style: ridge groove groove ridge;
+	border-color: #fbf0ff #dec3e7 #dec3e7 #fbf0ff;
+	overflow-y: scroll;
+	min-height: 200px;
+	max-height: 600px;
+	padding: 10px;
+}

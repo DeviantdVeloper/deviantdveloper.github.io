@@ -72,7 +72,6 @@
 			{% else %}
 				<div class="left">{{ site.posts | size }} object(s)</div>
 			{% endif %}
-			<div class="right">&nbsp;</div>
 		</div>
 	</div>
 	{% if page.title %}
@@ -91,15 +90,14 @@
 			</ul>
 			<div class="post_content">
         		{{ content }}
-                <div class="page__mycomments" id="comments">
-                    {% if page.id %}
-                        <hr>  
-                        {% include mastodon_comments.html url=page.url %}
-                    {%endif%}
-                </div>
-				{% include footer.html %}
 			</div>
 		</div>
+        <div class="comments_wrapper" id="comments">
+            {% if page.id %}
+                {% include mastodon_comments.html url=page.url %}
+            {%endif%}
+        </div>
+		{% include footer.html %}
     {% endif %}
 	<script src="/assets/js/001.js"></script>
 	<script src="/assets/js/002.js"></script>

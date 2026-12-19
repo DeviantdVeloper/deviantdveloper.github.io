@@ -7,4 +7,4 @@ tags: hypno-exe hypnosis
 desc: "A mind-melting audio-visual generator."
 ---
 
-Trololololo
+Link, blurb, some examples ideally.
