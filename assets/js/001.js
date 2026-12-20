@@ -27,7 +27,7 @@ function minimize () {
 	var wid = window.innerWidth || document.documentElement.clientWidth || document.getElementsByTagName("body")[0].clientWidth;
 
 	if ( wid > 900 ) {
-		post.style.width = "800px";
+		post.style.width = "900px";
 		cont.style.width = "98.5%";
 	}
 }

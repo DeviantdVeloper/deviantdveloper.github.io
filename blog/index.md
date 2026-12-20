@@ -16,7 +16,7 @@ Games, technology, social mechinations adjacant to those things, because there c
 <ul>
 {% for post in site.posts %}
     {% if post.hidden != "true" %}
-        <li><a href="{{ post.url }}" title="{{ post.title }}"><img src="{{ post.icon }}" title="{{ post.title }}"/>{{ post.title }}</a> | {{ post.desc }} | {{ post.date | date: '%B %-d, %Y' }}</li>
+        <li><a href="{{ post.url }}" title="{{ post.title }}"><img src="{{ post.icon }}" title="{{ post.title }}"/>{{ post.title }}</a> | {{ post.description }} | {{ post.date | date: '%B %-d, %Y' }}</li>
     {% endif %}
 {% endfor %}
 </ul>
