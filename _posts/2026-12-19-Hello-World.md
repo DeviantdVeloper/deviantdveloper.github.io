@@ -135,19 +135,29 @@ The URL should even be your custom domain if you did it right. Congrats! You are
 
 ## Hard mode: Jekyll
 
-[Jekyll](https://jekyllrb.com/){:target="_blank"}, as the name might suggest, is a handy and frankly pretty cool framework for turning something human-readable and simple to format (markdown), into something hideous to behold, and difficult to control (HTML). Jekyll, Hyde, you get it.
+[Jekyll](https://jekyllrb.com/){:target="_blank"}, as the name might suggest, is a handy and frankly pretty cool framework for turning something human-readable and simple to format (markdown), into something hideous to behold, and difficult to control (HTML). Jekyll, Hyde, you get it. It is intended for things that are not *entirely* static; blogs and the like, things that are regularly updated and would be pure suffering if you had to write a whole new HTML document every time you made a new post, but you also do not want to get into the weeds with something like Wordpress.
 
-Basically you grab some software (`ruby`) and intialize your local repo with it, then pick a template, modify it if you hate yourself, then when you `push` it all to `main`, github will then do the process of turning it into a static html website, then host it as shown above, except now it looks better, is easier to edit with `CSS`, and more pleasing to the eye than black Times New Roman on a white background. Depending on who you ask.
+Basically you grab some software (`ruby`) and intialize it, then pick/copy a template, modify it if you hate yourself, then when you `push` it all to `main`, github will then do the process of turning it into a static html website, then host it as shown above, except now it looks better, is easier to edit with `(S)CSS`, and more pleasing to the eye than black Times New Roman on a white background, depending on who you ask.
+
+I am unsure where this lies, technologically and spritually, between Web 1.0 and where we are today (Web 3.0?) but I consider it a good middle ground between early web simplicity and modern ergonomics.
 
 ### Set up the environment
 
-Firstly you will need to setup the basic environment. This is not too hard, but the bad news is if you are on Windows it will be a little tricky.
+Firstly you will need to setup the basic environment. This is not too hard, but the bad news is if you are on Windows it will be a little tricky. If you are on Linux it will be as tricky as anything else you do. In fact given the may different distros here is the Linux requirments:
+
+- Ruby
+- Ruby Gems
+- Gems Bundle & Jekyll
+
+Then continue reading this. If you are on Mac I cannot help you. ¯\\\_(ツ)\_/¯
+
+Back to Windows.
 
 Did you know the entire internet pretty much runs on Linux (Unix technically)? Did you know MacOS is also Unix based? Can you guess what Windows is *not* based on? So we will need, first of all, to set up Windows Subsystem Linux, or WSL for short.
 
-WSL is basically a little Linux emulator/virtual machine that runs on Windows, it is very slim and very useful.
+WSL is basically a little Linux emulator/virtual machine that runs on Windows, it is very slim and very useful, and also very good at pretending it is not there to begin with.
 
-This is actually quite easy, but will require you to open powershell and enter this command, then press enter:
+This is actually quite easy, but will require you to open `powershell` and enter this command, then press enter:
 
 ```
 wsl --install
@@ -163,13 +173,13 @@ wheeee
 
 helpful task function in VSCode
 
-### Get a template
+### Get a theme
 
-gemfile shit
+Jekyll websites come in many different premade themes, made by the community. *This* blog is based on the [Windows 95 theme](https://h01000110.github.io/20170917/windows-95){:target="_blank"} by [h01000110](http://github.com/h01000110){:target="_blank"} which I have heavily modified, if you could not tell. At time of writing that theme has not been updated since 2017 (9 years ago). I would generally recommend using a more recently updated theme; the Jekyll framework and Ruby as a whole regularly recieves updates, and do use a package manager/dependency model, so a lot can change in 9 years. I spent no small amount of time massaging out the age-based kinks of this particular template. Educational to be sure, but not fun for most.
 
-### Change something
+All that said you do not *need* to change anything, but should the urge possess you, start basic; change some CSS rules, reorder some HTML elements. At this time I feel it is important to assure you that you are safe to go really fuck shit up. You can always delete the entire Github repo, or revert to a previous commit, or work in a branch which, again, you can raze if need be. **You cannot break anything in a meaningful way**, and breaking things is the fastest way to learn how they work, in my experience.
 
-make a different color or something
+I digress. Themes in Jekyll are sort of multi-layered. You can designate a theme in the base `Gemfile` (this page is technically the default `minima` template, but looks nothing like it. In fact I think this template predates Gemfiles altogther) or simply copy the files from an example template, like I did for this one. It is probable there is a divide in methodologies depending on how old a theme you pick (more the fool me).
 
 ### Publish
 
@@ -177,6 +187,13 @@ Github and shit
 
 ## Extras: RSS and comments
 
-RSS built in, comments not too hard
+For extra fun, take a swing at adding an RSS feed to your cool new blog. Well, out of the box Jekyll comes with a functional RSS feed now. My template did not, but you will have a perfectly serviceable RSS feed at `yourname.github.io/feed.xml` (or `your.domain/feed.xml`) which anyone can freely subsribe to.
+
+RSS is the original divine form that social media fell from. People can subscribe to it and get notifications when a new post is made. This will let people keep up with your posts without needing to check your site daily, which is generally very useful.
+
+More tricky is setting up comments for your blog posts. By design Jekyll is static; it cannot be updated by visitors and the files that make up the webpage do not change. But it *can* embed little windows into other parts of the internet, and by that scrying glass you can add basic comments to, I do not know, drive enagement or something. For this blog I used Mastodon, the amazing open source, federated microblogging protocol.
+
+Basically, each blog post is linked to a Mastodon post, and so all comments on that post are displayed under the blog post as well. I will not go into specifics, and will lean upon the cop-out of "exercise left to the reader". I will however point you to the [blog post](https://www.fabriziomusacchio.com/blog/2023-07-31-mastodon_blog_comment_system/){:target="_blank"} I followed to get it working. Your biggest problem will be that no one uses Mastodon, but we can hope one day that will change.
 
 ## Afterthoughts
+
