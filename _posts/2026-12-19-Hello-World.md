@@ -153,7 +153,7 @@ Then continue reading this. If you are on Mac I cannot help you. ¯\\\_(ツ)\_/�
 
 Back to Windows.
 
-Did you know the entire internet pretty much runs on Linux (Unix technically)? Did you know MacOS is also Unix based? Can you guess what Windows is *not* based on? So we will need, first of all, to set up Windows Subsystem Linux, or WSL for short.
+Did you know the entire internet pretty much runs on Linux (Unix technically)? Did you know MacOS is also Unix based? Did you know you can start a fight in a Linux community if you ask whether Android qualifies as a Linux Distro? Can you guess what Windows is *not* based on? So we will need, first of all, to set up Windows Subsystem Linux, or WSL for short.
 
 WSL is basically a little Linux emulator/virtual machine that runs on Windows, it is very slim and very useful, and also very good at pretending it is not there to begin with.
 
@@ -171,8 +171,6 @@ but also add `gem "bigdecimal"` to gemfile
 
 wheeee
 
-helpful task function in VSCode
-
 ### Get a theme
 
 Jekyll websites come in many different premade themes, made by the community. *This* blog is based on the [Windows 95 theme](https://h01000110.github.io/20170917/windows-95){:target="_blank"} by [h01000110](http://github.com/h01000110){:target="_blank"} which I have heavily modified, if you could not tell. At time of writing that theme has not been updated since 2017 (9 years ago). I would generally recommend using a more recently updated theme; the Jekyll framework and Ruby as a whole regularly recieves updates, and do use a package manager/dependency model, so a lot can change in 9 years. I spent no small amount of time massaging out the age-based kinks of this particular template. Educational to be sure, but not fun for most.
@@ -181,9 +179,97 @@ All that said you do not *need* to change anything, but should the urge possess 
 
 I digress. Themes in Jekyll are sort of multi-layered. You can designate a theme in the base `Gemfile` (this page is technically the default `minima` template, but looks nothing like it. In fact I think this template predates Gemfiles altogther) or simply copy the files from an example template, like I did for this one. It is probable there is a divide in methodologies depending on how old a theme you pick (more the fool me).
 
+### Test
+
+As part of working on your site you will need to test it, and since Jekyll's whole thing is converting markdown and the like into HTML you will need to actually run that process on your computer and temporarily host the site locally. No one else will be able to view it while you are doing this, so there is nothing to worry about, but it *will* require you going back into Powershell, at least once.
+
+Open Powershell into the base directory of your repo (or navigate there) them simply enter this command:
+
+`bundle exec jekyll serve`
+
+Theoretically that should then, after some work, say something along the lines of:
+
+`Server address: http://localhost:4000`  
+`Server running... press ctrl-c to stop.`
+
+So now all you need to do is open a web browser to [http://localhost:4000](http://localhost:4000){:target="_blank"} (that link should even work, you are welcome) and you shiney new site will be there to behold. Well done.
+
+Now once you are done looking at your site you will not doubt want to make changes, and thanks to Jekyll being super smart every time you save a file the server will update the webpage, all you need to do is refresh the page to see the changes.
+
+Even so, sometimea re-entering `bundle exec jekyll serve` every time you want to reup the server can be a pain (or rather remembering the command can be) so I find it easy to set up a basic task in VSCode to remember for me.
+
+Assuming you are using VSCode, all you need to do is make a file in `[youname.github.io]/.vscode/tasks.json` and fill it thusly:
+
+```json
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Server",
+      "type": "shell",
+      "command": "bundle exec jekyll serve",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+} 
+```
+
+This should work on both Windows and Linux, and I presume Mac. Now all you need to do to start the server is open the "Quick Access" bar at the top of the screen and select `Run Task>Start Server" and it will do the thing for you.
+
 ### Publish
 
-Github and shit
+Finally, you have made an acceptable and workable site you are happy to share with the World Wide Web and the potentially dozens of people who will look at it. Great.
+
+The next, and final, step is getting it out there. This will require a little tinkering on Github itself, by way of "Github Actions". Basically a kind of "when X happens, do Y", in this case "X" is you pushing an update of your website to main, and "Y" is Github taking the content of the repo and generating the HTML files for output, and hosting them as appropriate, much like you did with `bundle exec jekyll serve`.
+
+There is a preset provided by github, which with any luck will simply Just Work for you, but if it does not, you can also define Github Actions via a `YAML` (the devil itself) file in the repo.
+
+To do this, simply make a file at `[yourname.github.io/.github/workflows]` called `pages.yaml` like so:
+
+```yaml
+name: Build and deploy Jekyll
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+      - uses: actions/configure-pages@v5
+      - run: bundle exec jekyll build
+        env: { JEKYLL_ENV: production }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: $
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+```
+
+There is a lot going on there, but it should make sense in its bits and pieces. The `on:` section defines the trigger to start the action, in this case when something is `pushed` to the `main` branch. `Permissions:` defines what thing the job needs to run corectly, and the `jobs:` section defines the actual steps the Action takes (with sub-steps), as well as the environment it performs them in.
 
 ## Extras: RSS and comments
 
@@ -197,3 +283,12 @@ Basically, each blog post is linked to a Mastodon post, and so all comments on t
 
 ## Afterthoughts
 
+After done and said all, this should leave you somewhere in the vicinity of confused yet well equipped to make your own website, or at least with sufficient knowledge to make one hell of an educational mess for yourself, which is also good.
+
+Taking direct control of yourself online like this is only going to become more important as time goes by, in my opinion, and this is as good a place to start as any.
+
+There is also more you can do, which I will also be doing. Once you recognize that a system is what it does you can be free to repurpose them for other uses, or as part of a larger piece of work. Mastodon comments on a blog is functonally inditinguishable from an old fashioned Guestbook on your website, and once you get the hang of custom "frontmatter" and "collections" in Jekyll, you can suddenly make your website much more data-driven. With the right mindset you can make anything prematurely complex. I know I do.
+
+I hope this helps, or at least demystifies some small part of making a website, and I hope to see you make something too. Drop a comment if you have questions, accolades, or have made your own website and want to share. I want to do a netring thing eventually, and a custom button. The internet can be fun again.
+
+- d/Dev
